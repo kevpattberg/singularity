@@ -1,0 +1,2 @@
+* * * * * root python /opt/app/jobs/example.py >> /var/log/cron.log 2>&1
+
