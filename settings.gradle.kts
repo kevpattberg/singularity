@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Startspieler"
-include(":app")
+include(":app", ":decks")

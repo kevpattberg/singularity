@@ -18,5 +18,5 @@ jobs:
         run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: Startspieler-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: APKs
+          path: "*/build/outputs/apk/release/*.apk"
