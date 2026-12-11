@@ -58,17 +58,12 @@ final class Catalog {
                     "Flexible", "Inert", "Rigid"),
     };
 
-    /** Selbst hinzugefügte Decks (z.B. künftige Erweiterungen). */
-    static final ProtocolSet CUSTOM = new ProtocolSet("custom", "Eigene", true, 0xFFB0BEC5);
-
     /** Beim ersten Start aktiv: Main 1, Main 2 und Aux 1. */
-    static Set<String> defaultEnabled() {
+    static Set<String> defaultSets() {
         Set<String> s = new HashSet<String>();
-        for (ProtocolSet set : SETS) {
-            if (set.id.equals("main1") || set.id.equals("main2") || set.id.equals("aux1")) {
-                for (String p : set.protocols) s.add(key(set, p));
-            }
-        }
+        s.add("main1");
+        s.add("main2");
+        s.add("aux1");
         return s;
     }
 

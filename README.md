@@ -5,7 +5,7 @@ Zwei kleine Android-Apps (ohne Internet, ohne Werbung):
 | App | Wofür | Download |
 |---|---|---|
 | **Startspieler** | Alle legen einen Finger aufs Handy, einer wird ausgelost und fängt an. | [`dist/Startspieler-1.0.apk`](dist/Startspieler-1.0.apk) |
-| **Compile Decks** | Für das Kartenspiel *Compile*: auswählen, mit welchen Decks (Protokollen) ihr spielt, und sie zufällig an die Spieler verteilen. | [`dist/CompileDecks-1.0.apk`](dist/CompileDecks-1.0.apk) |
+| **Compile Decks** | Für das Kartenspiel *Compile*: antippen, mit welchen Sets ihr spielt. Dann bekommen beide Spieler je 3 zufällige Decks. | [`dist/CompileDecks-1.0.apk`](dist/CompileDecks-1.0.apk) |
 
 ## Installieren
 
@@ -26,18 +26,17 @@ Beide Apps laufen ab Android 5.0 und brauchen nur eine Berechtigung (Vibration).
 
 ## So funktioniert's
 
-1. **Spieler:** Anzahl (1–4, Standard 2) und Decks pro Spieler (1–4, Standard 3) einstellen, optional Namen eintragen.
-2. **Eure Decks:** Für jede Box gibt es einen Schalter (ganze Box an/aus) und darunter jedes Deck einzeln zum
-   An- und Abwählen (abgewählte sind durchgestrichen). Beim ersten Start sind **Main 1, Main 2 und Aux 1** aktiv.
-3. **Auslosen:** Die Decks werden wie an einem Spielautomaten nacheinander aufgedeckt, abwechselnd für jeden Spieler.
-   Außerdem wird ausgelost, wer **beginnt** (Schild „BEGINNT“ an der Karte).
-4. **Neu auslosen** oder **Decks ändern**. Die Auswahl und die Namen bleiben gespeichert.
+Immer **2 Spieler mit je 3 Decks**.
+
+1. **Sets antippen**, mit denen ihr spielt (ganze Karte oder Schalter). Beim ersten Start sind
+   **Main 1, Main 2 und Aux 1** aktiv. Die Auswahl bleibt gespeichert.
+2. **Auslosen:** Die Decks werden wie an einem Spielautomaten nacheinander aufgedeckt, abwechselnd für
+   Spieler 1 und 2. Außerdem wird ausgelost, wer **beginnt** (Schild „BEGINNT“).
+3. **Neu auslosen** oder **Sets ändern**.
 
 Kein Deck wird doppelt vergeben. Gemischt wird mit `SecureRandom` (Fisher-Yates). Ein Test mit 16 000 Auslosungen
-bestätigt die Gleichverteilung. Sind weniger Decks ausgewählt als nötig, ist „Auslosen“ gesperrt und die App sagt, wie viele fehlen.
-
-Unter **Eigene Decks** lassen sich weitere Protokolle von Hand hinzufügen (z.B. für künftige Boxen oder Promos).
-Zum Löschen lange drücken.
+bestätigt die Gleichverteilung. Sind zusammen weniger als 6 Decks ausgewählt (z.B. nur eine Aux-Erweiterung),
+ist „Auslosen“ gesperrt.
 
 ## Enthaltene Boxen
 
@@ -112,8 +111,8 @@ decks/                  Compile Decks
   src/main/java/app/compiledecks/
     Catalog.java          Alle Boxen und Protokolle
     Draw.java             Zufällige Zuteilung
-    MainActivity.java     Oberfläche (Auswahl + Ergebnis mit Animation)
-    FlowLayout.java, ToggleView.java
+    MainActivity.java     Oberfläche (Sets wählen + Ergebnis mit Animation)
+    ToggleView.java       Schalter
   src/test/               Robolectric-Tests (Katalog, Zuteilung, Gleichverteilung, Bedienung, Screenshots)
 tools/build-apk.sh      Bauen ohne Android Studio (nur Debian/Ubuntu-Pakete)
 tools/make_icons*.py    Erzeugen die PNG-Icons

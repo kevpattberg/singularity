@@ -54,7 +54,7 @@ public class DecksTest {
         Set<String> names = new HashSet<String>();
         for (Catalog.Protocol p : allProtocols()) assertTrue("doppelt: " + p.name, names.add(p.name));
         assertEquals(12 + 12 + 12 + 3 + 3 + 3, names.size());
-        assertEquals(27, Catalog.defaultEnabled().size());
+        assertEquals(3, Catalog.defaultSets().size());
     }
 
     @Test
@@ -188,36 +188,30 @@ public class DecksTest {
         // Neu auslosen geht, zurück zur Auswahl
         a.rerollButton.performClick();
         advance(4000);
+        assertFalse(a.isSpinning());
         a.backButton.performClick();
 
-        // Main 1 abwählen -> 15 Decks
+        // Main 1 und Main 2 abwählen -> nur Aux 1 (3 Decks) -> Auslosen gesperrt
         byDescription(root, "Main 1 verwenden").performClick();
         assertEquals(15, a.currentPool().size());
-        // 4 Spieler x 4 Decks = 16 > 15 -> Auslosen gesperrt
-        View morePlayers = byDescription(root, "Anzahl Spieler erhöhen");
-        morePlayers.performClick();
-        morePlayers.performClick();
-        morePlayers.performClick();
-        byDescription(root, "Decks pro Spieler erhöhen").performClick();
-        assertEquals(16, a.needed());
+        byDescription(root, "Main 2 verwenden").performClick();
+        assertEquals(3, a.currentPool().size());
         assertFalse(a.drawButton.isEnabled());
         advance(300);
         shot(root, "d05_too_few");
-        // Eigenes Deck hinzufügen -> 16 -> wieder möglich
-        a.addCustom("Promo");
-        a.addCustom("promo"); // doppelt wird ignoriert
-        assertEquals(16, a.currentPool().size());
+        // Aux 2 per Tippen auf die Karte dazu -> 6 Decks -> geht wieder
+        ((View) byDescription(root, "Aux 2 verwenden").getParent().getParent()).performClick();
+        assertEquals(6, a.currentPool().size());
         assertTrue(a.drawButton.isEnabled());
         a.drawButton.performClick();
-        advance(6000);
-        assertFalse(a.isSpinning());
-        assertEquals(4, a.lastResult.hands.size());
-        shot(root, "d06_result_4p");
+        advance(4000);
+        Set<String> got = new HashSet<String>();
+        for (List<Catalog.Protocol> h : a.lastResult.hands) for (Catalog.Protocol p : h) got.add(p.set.id);
+        assertTrue(got.contains("aux1") && got.contains("aux2") && got.size() == 2);
 
-        // Zustand bleibt nach Neustart erhalten
+        // Auswahl bleibt nach Neustart erhalten
         ctl.pause().stop().destroy();
         MainActivity b = Robolectric.buildActivity(MainActivity.class).setup().get();
-        assertEquals(16, b.currentPool().size());
-        assertEquals(16, b.needed());
+        assertEquals(6, b.currentPool().size());
     }
 }
