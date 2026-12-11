@@ -5,13 +5,13 @@ Zwei kleine Android-Apps (ohne Internet, ohne Werbung):
 | App | Wofür | Download |
 |---|---|---|
 | **Startspieler** | Alle legen einen Finger aufs Handy, einer wird ausgelost und fängt an. | [`dist/Startspieler-1.0.apk`](dist/Startspieler-1.0.apk) |
-| **Compile Decks** | Für das Kartenspiel *Compile*: antippen, mit welchen Sets ihr spielt. Dann bekommen beide Spieler je 3 zufällige Decks. | [`dist/CompileDecks-1.0.apk`](dist/CompileDecks-1.0.apk) |
+| **Compile Decks** | Für das Kartenspiel *Compile*: antippen, mit welchen Sets ihr spielt. Dann bekommen beide Spieler je 3 zufällige Decks. | [`dist/CompileDecks.apk`](dist/CompileDecks.apk) |
 
 ## Installieren
 
 1. Die APK aufs Handy laden, z.B. im Handy-Browser:
    * Startspieler: https://github.com/kevpattberg/singularity/raw/claude/fervent-archimedes-ugcqjz/dist/Startspieler-1.0.apk
-   * Compile Decks: https://github.com/kevpattberg/singularity/raw/claude/fervent-archimedes-ugcqjz/dist/CompileDecks-1.0.apk
+   * Compile Decks: https://github.com/kevpattberg/singularity/raw/claude/fervent-archimedes-ugcqjz/dist/CompileDecks.apk
 2. Die APK antippen. Android fragt beim ersten Mal, ob der Browser/Dateimanager
    „unbekannte Apps installieren“ darf → erlauben.
 3. Falls Play Protect warnt (App nicht aus dem Play Store): „Trotzdem installieren“.
@@ -28,28 +28,26 @@ Beide Apps laufen ab Android 5.0 und brauchen nur eine Berechtigung (Vibration).
 
 Immer **2 Spieler mit je 3 Decks**.
 
-1. **Sets antippen**, mit denen ihr spielt (ganze Karte oder Schalter). Beim ersten Start sind
-   **Main 1, Main 2 und Aux 1** aktiv. Die Auswahl bleibt gespeichert.
+1. **Sets antippen**, mit denen ihr spielt (ganze Karte oder Schalter). Beim Start ist **nichts vorausgewählt**.
 2. **Auslosen:** Die Decks werden wie an einem Spielautomaten nacheinander aufgedeckt, abwechselnd für
    Spieler 1 und 2. Außerdem wird ausgelost, wer **beginnt** (Schild „BEGINNT“).
 3. **Neu auslosen** oder **Sets ändern**.
 
 Kein Deck wird doppelt vergeben. Gemischt wird mit `SecureRandom` (Fisher-Yates). Ein Test mit 16 000 Auslosungen
-bestätigt die Gleichverteilung. Sind zusammen weniger als 6 Decks ausgewählt (z.B. nur eine Aux-Erweiterung),
+bestätigt die Gleichverteilung. Sind zusammen weniger als 6 Decks ausgewählt (z.B. nur eine Erweiterung),
 ist „Auslosen“ gesperrt.
 
-## Enthaltene Boxen
+## Enthaltene Sets (deutsche Ausgabe von Pegasus Spiele)
 
-| Box | Decks |
+| Set | Decks (Protokolle) |
 |---|---|
-| Main 1 | Darkness, Death, Fire, Gravity, Life, Light, Metal, Plague, Psychic, Speed, Spirit, Water |
-| Main 2 | Chaos, Clarity, Corruption, Courage, Fear, Ice, Luck, Mirror, Peace, Smoke, Time, War |
-| Main 3 | Ambush, Envy, Fulcrum, Gluttony, Greed, Lust, Momentum, Nova, Overwhelm, Pride, Sloth, Wrath |
-| Aux 1 | Apathy, Hate, Love |
-| Aux 2 | Assimilation, Diversity, Unity |
-| Aux 3 | Flexible, Inert, Rigid |
+| Compile 1 (Purple Edition) | Dunkelheit, Feuer, Geist, Geschwindigkeit, Hellseher, Leben, Licht, Metall, Pest, Schwerkraft, Tod, Wasser |
+| Compile 2 (Gold Edition) | Chaos, Eis, Frieden, Furcht, Glück, Klarheit, Korruption, Krieg, Mut, Rauch, Spiegel, Zeit |
+| Erweiterung Purple | Gleichgültigkeit, Hass, Liebe |
+| Erweiterung Gold | Assimilation, Einheit, Vielfalt |
 
-Die Liste stammt aus Händler- und Verlagsangaben (Stand Dezember 2026). Die Namen sind englisch, wie auf den Karten.
+Die Namen stammen aus Händler- und Verlagsangaben (Stand Dezember 2026). Die Liste steht in
+`decks/src/main/java/app/compiledecks/Catalog.java` und lässt sich dort leicht anpassen.
 Inoffizielles Hilfsmittel, *Compile* ist ein Spiel von Michael Yang.
 
 ---

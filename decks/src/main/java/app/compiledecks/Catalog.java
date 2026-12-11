@@ -1,22 +1,22 @@
 package app.compiledecks;
 
-import java.util.HashSet;
-import java.util.Set;
-
-/** Alle bekannten Compile-Boxen mit ihren Protokollen (Decks). */
+/**
+ * Die deutschen Compile-Boxen (Pegasus Spiele) mit ihren Protokollen (Decks).
+ * Compile 1 = Purple Edition, Compile 2 = Gold Edition, dazu je eine Erweiterung.
+ */
 final class Catalog {
 
     static final class ProtocolSet {
         final String id;
         final String name;
-        final boolean expansion;
+        final String subtitle;
         final int color;
         final String[] protocols;
 
-        ProtocolSet(String id, String name, boolean expansion, int color, String... protocols) {
+        ProtocolSet(String id, String name, String subtitle, int color, String... protocols) {
             this.id = id;
             this.name = name;
-            this.expansion = expansion;
+            this.subtitle = subtitle;
             this.color = color;
             this.protocols = protocols;
         }
@@ -41,31 +41,17 @@ final class Catalog {
     }
 
     static final ProtocolSet[] SETS = {
-            new ProtocolSet("main1", "Main 1", false, 0xFF40C4FF,
-                    "Darkness", "Death", "Fire", "Gravity", "Life", "Light",
-                    "Metal", "Plague", "Psychic", "Speed", "Spirit", "Water"),
-            new ProtocolSet("main2", "Main 2", false, 0xFFFFB300,
-                    "Chaos", "Clarity", "Corruption", "Courage", "Fear", "Ice",
-                    "Luck", "Mirror", "Peace", "Smoke", "Time", "War"),
-            new ProtocolSet("main3", "Main 3", false, 0xFFE040FB,
-                    "Ambush", "Envy", "Fulcrum", "Gluttony", "Greed", "Lust",
-                    "Momentum", "Nova", "Overwhelm", "Pride", "Sloth", "Wrath"),
-            new ProtocolSet("aux1", "Aux 1", true, 0xFFFF5252,
-                    "Apathy", "Hate", "Love"),
-            new ProtocolSet("aux2", "Aux 2", true, 0xFF69F0AE,
-                    "Assimilation", "Diversity", "Unity"),
-            new ProtocolSet("aux3", "Aux 3", true, 0xFF18FFFF,
-                    "Flexible", "Inert", "Rigid"),
+            new ProtocolSet("purple", "Compile 1", "Purple Edition · 12 Decks", 0xFFB388FF,
+                    "Dunkelheit", "Feuer", "Geist", "Geschwindigkeit", "Hellseher", "Leben",
+                    "Licht", "Metall", "Pest", "Schwerkraft", "Tod", "Wasser"),
+            new ProtocolSet("gold", "Compile 2", "Gold Edition · 12 Decks", 0xFFFFC400,
+                    "Chaos", "Eis", "Frieden", "Furcht", "Glück", "Klarheit",
+                    "Korruption", "Krieg", "Mut", "Rauch", "Spiegel", "Zeit"),
+            new ProtocolSet("purple_x", "Erweiterung Purple", "Erweiterung zu Compile 1 · 3 Decks", 0xFFFF5252,
+                    "Gleichgültigkeit", "Hass", "Liebe"),
+            new ProtocolSet("gold_x", "Erweiterung Gold", "Erweiterung zu Compile 2 · 3 Decks", 0xFF69F0AE,
+                    "Assimilation", "Einheit", "Vielfalt"),
     };
-
-    /** Beim ersten Start aktiv: Main 1, Main 2 und Aux 1. */
-    static Set<String> defaultSets() {
-        Set<String> s = new HashSet<String>();
-        s.add("main1");
-        s.add("main2");
-        s.add("aux1");
-        return s;
-    }
 
     private Catalog() {
     }

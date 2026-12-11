@@ -53,8 +53,7 @@ public class DecksTest {
     public void catalogHasUniqueNames() {
         Set<String> names = new HashSet<String>();
         for (Catalog.Protocol p : allProtocols()) assertTrue("doppelt: " + p.name, names.add(p.name));
-        assertEquals(12 + 12 + 12 + 3 + 3 + 3, names.size());
-        assertEquals(3, Catalog.defaultSets().size());
+        assertEquals(12 + 12 + 3 + 3, names.size());
     }
 
     @Test
@@ -158,8 +157,18 @@ public class DecksTest {
         MainActivity a = ctl.get();
         View root = a.getWindow().getDecorView();
         advance(100);
+        // Keine Vorauswahl
+        assertEquals(0, a.currentPool().size());
+        assertFalse(a.drawButton.isEnabled());
+        shot(root, "d00_start_empty");
+
+        // Compile 1 + 2 und Erweiterung Purple antippen (Schalter bzw. ganze Karte)
+        byDescription(root, "Compile 1 verwenden").performClick();
+        byDescription(root, "Compile 2 verwenden").performClick();
+        ((View) byDescription(root, "Erweiterung Purple verwenden").getParent().getParent()).performClick();
         assertEquals(27, a.currentPool().size());
         assertTrue(a.drawButton.isEnabled());
+        advance(300);
         shot(root, "d01_setup");
         List<ScrollView> scrolls = scrollViews(root, new ArrayList<ScrollView>());
         shot(scrolls.get(0).getChildAt(0), "d02_setup_full");
@@ -185,33 +194,32 @@ public class DecksTest {
         }
         shot(root, "d04_result");
 
-        // Neu auslosen geht, zurück zur Auswahl
+        // Neu auslosen, zurück zur Auswahl
         a.rerollButton.performClick();
         advance(4000);
         assertFalse(a.isSpinning());
         a.backButton.performClick();
 
-        // Main 1 und Main 2 abwählen -> nur Aux 1 (3 Decks) -> Auslosen gesperrt
-        byDescription(root, "Main 1 verwenden").performClick();
-        assertEquals(15, a.currentPool().size());
-        byDescription(root, "Main 2 verwenden").performClick();
+        // Nur die Purple-Erweiterung -> 3 Decks -> gesperrt
+        byDescription(root, "Compile 1 verwenden").performClick();
+        byDescription(root, "Compile 2 verwenden").performClick();
         assertEquals(3, a.currentPool().size());
         assertFalse(a.drawButton.isEnabled());
         advance(300);
         shot(root, "d05_too_few");
-        // Aux 2 per Tippen auf die Karte dazu -> 6 Decks -> geht wieder
-        ((View) byDescription(root, "Aux 2 verwenden").getParent().getParent()).performClick();
+        // + Erweiterung Gold -> 6 Decks -> geht
+        byDescription(root, "Erweiterung Gold verwenden").performClick();
         assertEquals(6, a.currentPool().size());
         assertTrue(a.drawButton.isEnabled());
         a.drawButton.performClick();
         advance(4000);
         Set<String> got = new HashSet<String>();
         for (List<Catalog.Protocol> h : a.lastResult.hands) for (Catalog.Protocol p : h) got.add(p.set.id);
-        assertTrue(got.contains("aux1") && got.contains("aux2") && got.size() == 2);
+        assertTrue(got.contains("purple_x") && got.contains("gold_x") && got.size() == 2);
 
-        // Auswahl bleibt nach Neustart erhalten
+        // Nach Neustart wieder nichts ausgewählt
         ctl.pause().stop().destroy();
         MainActivity b = Robolectric.buildActivity(MainActivity.class).setup().get();
-        assertEquals(6, b.currentPool().size());
+        assertEquals(0, b.currentPool().size());
     }
 }

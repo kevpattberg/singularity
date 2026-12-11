@@ -1,7 +1,6 @@
 package app.compiledecks;
 
 import android.app.Activity;
-import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -47,16 +46,13 @@ public class MainActivity extends Activity {
     static final int WARN = 0xFFFF6E6E;
     static final int[] PLAYER_COLORS = {0xFF40C4FF, 0xFFFF5252};
 
-    private static final String PREFS = "compile_decks";
-
     private final SecureRandom rng = new SecureRandom();
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private SharedPreferences prefs;
     private Vibrator vibrator;
     private float density;
 
-    /** IDs der ausgewählten Sets. */
-    private Set<String> sets;
+    /** IDs der ausgewählten Sets. Beim Start ist bewusst nichts ausgewählt. */
+    private final Set<String> sets = new HashSet<String>();
 
     private View setupPage;
     private View resultPage;
@@ -100,14 +96,10 @@ public class MainActivity extends Activity {
         setTheme(android.R.style.Theme_Material_NoActionBar);
         super.onCreate(savedInstanceState);
         density = getResources().getDisplayMetrics().density;
-        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
-
-        Set<String> stored = prefs.getStringSet("sets", null);
-        sets = stored == null ? Catalog.defaultSets() : new HashSet<String>(stored);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -165,7 +157,6 @@ public class MainActivity extends Activity {
     private void toggleSet(Catalog.ProtocolSet set, boolean on) {
         if (on) sets.add(set.id);
         else sets.remove(set.id);
-        prefs.edit().putStringSet("sets", new HashSet<String>(sets)).apply();
         refresh();
     }
 
@@ -230,8 +221,7 @@ public class MainActivity extends Activity {
         LinearLayout titles = vertical();
         sv.title = text(set.name, 20, TEXT, true);
         titles.addView(sv.title);
-        titles.addView(text((set.expansion ? "Erweiterung" : "Grundspiel") + " · "
-                + set.protocols.length + " Decks", 13, DIM, false));
+        titles.addView(text(set.subtitle, 13, DIM, false));
         header.addView(titles, new LinearLayout.LayoutParams(0, -2, 1f));
         sv.toggle = new ToggleView(this, set.color);
         sv.toggle.setContentDescription(set.name + " verwenden");
@@ -282,9 +272,9 @@ public class MainActivity extends Activity {
             poolInfo.setText(pool + " Decks im Spiel · 2 Spieler × 3 Decks");
             poolInfo.setTextColor(DIM);
         } else {
-            poolInfo.setText(pool == 0 ? "Bitte mindestens ein Set wählen"
+            poolInfo.setText(pool == 0 ? "Tippt an, mit welchen Sets ihr spielt"
                     : "Zu wenige Decks: " + needed() + " nötig, " + pool + " ausgewählt");
-            poolInfo.setTextColor(WARN);
+            poolInfo.setTextColor(pool == 0 ? DIM : WARN);
         }
         drawButton.setEnabled(ok);
         drawButton.setAlpha(ok ? 1f : 0.35f);
