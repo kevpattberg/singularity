@@ -1,6 +1,22 @@
 # singularity
 
-App zur Dokumentation von **Arbeitszeit, Pausen und Überstunden**: als persönlicher Nachweis, für feste Arbeitszeiten und Schichtdienst, als installierbare Web-App (PWA), die offline funktioniert.
+Notizbuch für **Überstunden und ausgefallene Pausen**: Abweichungen vom Dienstplan festhalten, die Minuten ausrechnen lassen und später im Zeiterfassungssystem des Arbeitgebers nachtragen. Geplant als installierbare Web-App (PWA), die offline funktioniert und alle Daten auf dem Gerät behält.
 
-- [Konzept (v0.1)](docs/KONZEPT.md): Ziele, Funktionsumfang, Berechnungsregeln (ArbZG), Datenmodell, Architektur, Roadmap
-- [Spezialisierung (v0.2)](docs/SPEZIALISIERUNG.md): Selbstnachweis, Schichtdienst, Urlaub & Krankheit, Überstunden-Beweis, MVP-Umfang, Technik
+## Dokumente
+
+- [Fokus (v0.3, gültig)](docs/FOKUS.md): vereinfachter Umfang, Dienstplan, Rechenregeln, Stand
+- [Spezialisierung (v0.2)](docs/SPEZIALISIERUNG.md): Ausbauoptionen (Schichtdienst, Urlaub, Überstunden-Beweis)
+- [Konzept (v0.1)](docs/KONZEPT.md): Grundlagen, Arbeitszeitgesetz, Datenmodell, Architektur
+
+## Entwicklung
+
+Voraussetzung: Node.js 22 oder neuer.
+
+```bash
+npm install
+npm test           # Tests der Rechenlogik
+npm run typecheck  # TypeScript-Prüfung
+npm run demo       # Beispielwoche ausgeben
+```
+
+Die Rechenlogik liegt in [`packages/core`](packages/core).

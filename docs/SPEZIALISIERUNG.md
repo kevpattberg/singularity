@@ -1,6 +1,6 @@
 # Arbeitszeit-App – Spezialisierung (Konzept v0.2)
 
-> **Status:** Entwurf · **Stand:** 14.12.2026
+> **Status:** in Teilen überholt durch [FOKUS.md](FOKUS.md) (v0.3, vereinfacht). Dieses Dokument bleibt als Ausbauoption. · **Stand:** 14.12.2026
 > **Basis:** [KONZEPT.md](KONZEPT.md) (v0.1). Dieses Dokument beschreibt nur, was sich durch die Spezialisierung **ändert oder dazukommt**. Abschnittsnummern wie „K 5.2“ verweisen auf das Basiskonzept.
 
 ---
