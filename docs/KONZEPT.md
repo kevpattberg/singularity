@@ -1,7 +1,7 @@
 # Arbeitszeit-App – Konzept
 
 > **Status:** Entwurf v0.1 · **Stand:** 14.12.2026
-> **Phase:** Generisches Konzept → nächster Schritt: Spezialisierung (siehe [Abschnitt 13](#13-offene-fragen-für-die-spezialisierung))
+> **Phase:** Generisches Konzept. Die Spezialisierung steht in [SPEZIALISIERUNG.md](SPEZIALISIERUNG.md) (v0.2).
 
 ---
 
@@ -387,7 +387,7 @@ später, falls Persona B/C:
 | Phase | Inhalt | Ergebnis |
 |---|---|---|
 | **0: Konzept** | dieses Dokument | ✅ |
-| **1: Spezialisierung** | Zielgruppe, Plattform, Regelsätze, Arbeitszeitmodelle und Zusatzfunktionen festlegen | Konzept v0.2 (spezialisiert) |
+| **1: Spezialisierung** | Zielgruppe, Plattform, Regelsätze, Arbeitszeitmodelle und Zusatzfunktionen festlegen | ✅ [SPEZIALISIERUNG.md](SPEZIALISIERUNG.md) |
 | **2: Kern** | `packages/core`: Tagesberechnung, Pausenprüfung und -korrektur, Regelprüfung, Zeitkonto, Feiertage, mit Tests | getestete Bibliothek |
 | **3: MVP-App** | PWA mit F1 bis F9 | nutzbare App im Alltag |
 | **4: Ausbau** | F10 bis F14 (Abwesenheiten, Erinnerungen, Monatsabschluss, Statistiken) | Version 1.0 |
@@ -396,6 +396,8 @@ später, falls Persona B/C:
 ---
 
 ## 13. Offene Fragen für die Spezialisierung
+
+> Beantwortet in [SPEZIALISIERUNG.md](SPEZIALISIERUNG.md), Abschnitt 1.
 
 1. **Zielgruppe:** Für wen ist die App primär? Persona A (Selbstnachweis), B (Team/KMU), C (Branche, welche?) oder D (Minijob)?
 2. **Plattform:** PWA, App Store (Capacitor/nativ) oder Desktop?
