@@ -1,6 +1,6 @@
 # Vereinfachter Fokus: Notizen zu Überstunden und Pausen (v0.3)
 
-> **Status:** gültig · **Stand:** 14.12.2026
+> **Status:** gültig · **Stand:** 15.12.2026
 > **Basis:** [KONZEPT.md](KONZEPT.md) (v0.1), [SPEZIALISIERUNG.md](SPEZIALISIERUNG.md) (v0.2). Wo sich die Dokumente widersprechen, gilt dieses.
 
 ---
@@ -99,7 +99,7 @@ Alle Felder sind optional. Was fehlt, gilt als wie geplant.
 
 ## 6. Stand der Umsetzung
 
-Die Rechenlogik liegt in `packages/core` (TypeScript, ohne UI-Abhängigkeiten):
+**Rechenlogik** in `packages/core` (TypeScript, ohne UI-Abhängigkeiten):
 
 | Datei | Inhalt |
 |---|---|
@@ -110,20 +110,31 @@ Die Rechenlogik liegt in `packages/core` (TypeScript, ohne UI-Abhängigkeiten):
 | `src/regeln.ts` | gesetzliche Hinweise |
 | `src/notizen.ts` | Notizen, Summen gesamt / offen / nachgetragen, nach Monat |
 
+**App** in `apps/web` (React, gebaut als eine einzige HTML-Datei, veröffentlicht als private Seite in Claude):
+
+| Bereich | Umsetzung |
+|---|---|
+| Startseite | offene Überstunden groß, ausgefallene Pausen, heutiger Dienst |
+| Schnelleingabe | „Länger geblieben“ (Fokus auf Ende), „Pause ausgefallen“, „Anderer Tag“, am freien Tag „Eingesprungen“ |
+| Formular | Datum, Dienst, Beginn/Ende, je Pause genommen / verkürzt / ausgefallen, zusätzliche Pausen, Grund mit Vorschlägen, Live-Ergebnis mit Positionen und Hinweisen |
+| Liste | nach Monat, Filter offen/alle, Abhaken = „im System nachgetragen“ mit Rückgängig, Löschen mit Bestätigung und Rückgängig |
+| Export | „Kopieren“ als Text zum Nachtragen, CSV-Datei (Semikolon, für Excel) |
+| Speicher | in Claude privat je Person (`data/users/<id>/lists/notizen`), auf allen Geräten gleich; außerhalb von Claude nur im Browser (mit Hinweis) |
+| Darstellung | Handy zuerst, heller und dunkler Modus |
+
 ```bash
 npm install
-npm test           # 74 Tests, inkl. Eigenschaftstest
+npm test           # Rechenlogik und App-Logik
 npm run typecheck
-npm run demo       # Beispielwoche mit dem Dienstplan
+npm run demo       # Beispielwoche in der Konsole
+npm run build      # apps/web/dist/index.html
+npm run e2e        # Rauchtest im Browser (nach dem Build)
 ```
 
 ---
 
 ## 7. Nächste Schritte
 
-1. **App-Oberfläche (PWA):**
-   - Startseite mit offenen Überstunden und Liste der Notizen
-   - Schnelleingabe für heute: „Länger geblieben bis …“, „Pause ausgefallen“
-   - Abhaken nach dem Nachtragen
-2. **Speicherung** lokal auf dem Gerät, dazu Export und Import als Backup
-3. **Einstellungen:** Dienstvorlagen und Wochenplan bearbeiten
+1. **Dienstplan in der App bearbeiten:** Zeiten der Vorlagen und den Wochenplan ändern, weitere Dienste anlegen
+2. **Ruhezeit-Hinweis** nach ITW, falls am Folgetag direkt ein Dienst folgt
+3. **Erinnerung**, abends offene Tage nachzutragen

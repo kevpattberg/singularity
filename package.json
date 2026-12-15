@@ -3,11 +3,14 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "test": "npm run test --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "demo": "npm run demo -w @singularity/core"
+    "demo": "npm run demo -w @singularity/core",
+    "build": "npm run build -w @singularity/web",
+    "e2e": "npm run e2e -w @singularity/web"
   }
 }

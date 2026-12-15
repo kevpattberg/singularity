@@ -312,7 +312,8 @@ function ermittlePositionen(
   return positionen.sort((a, b) => a.von - b.von);
 }
 
-const BESCHREIBUNG: Record<PositionArt, string> = {
+/** Kurzname einer Position, z. B. "Länger geblieben". */
+export const POSITIONSNAME: Record<PositionArt, string> = {
   FRUEHER_BEGINN: "Früher begonnen",
   SPAETERER_BEGINN: "Später begonnen",
   SPAETERES_ENDE: "Länger geblieben",
@@ -325,5 +326,5 @@ const BESCHREIBUNG: Record<PositionArt, string> = {
 
 /** "Länger geblieben 15:30–16:10: +0:40" */
 export function beschreibePosition(p: Position): string {
-  return `${BESCHREIBUNG[p.art]} ${formatUhrzeit(p.von)}–${formatUhrzeit(p.bis)}: ${formatSaldo(p.minuten)}`;
+  return `${POSITIONSNAME[p.art]} ${formatUhrzeit(p.von)}–${formatUhrzeit(p.bis)}: ${formatSaldo(p.minuten)}`;
 }

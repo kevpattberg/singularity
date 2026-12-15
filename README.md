@@ -17,6 +17,9 @@ npm install
 npm test           # Tests der Rechenlogik
 npm run typecheck  # TypeScript-Prüfung
 npm run demo       # Beispielwoche ausgeben
+npm run build      # App als eine HTML-Datei: apps/web/dist/index.html
+npm run e2e        # Rauchtest im Browser (nach dem Build)
 ```
 
-Die Rechenlogik liegt in [`packages/core`](packages/core).
+- [`packages/core`](packages/core): Rechenlogik (Überstunden, Pausen, Hinweise nach ArbZG)
+- [`apps/web`](apps/web): App-Oberfläche (React), wird als private Seite in Claude veröffentlicht
